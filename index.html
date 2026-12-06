@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusSwap: Red estudiantil UTP para intercambiar libros, apuntes, calculadoras y conectar con grupos de estudio.">
+  <meta name="author" content="Dany Agudelo - Tecnología en Desarrollo del Software UTP">
+  <title>CampusSwap | Red Estudiantil de Intercambio UTP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Encabezado y navegación principal -->
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio de CampusSwap">
+        <span class="brand-icon" aria-hidden="true">⇄</span>
+        <span class="brand-text">Campus<strong>Swap</strong></span>
+      </a>
+
+      <!-- Menú hamburguesa responsive con CSS puro -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú de navegación">
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#proposito">Propósito</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#monitorias">Monitorías</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#publicar" class="btn-nav">Publicar recurso</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-tag">Comunidad Universitaria · UTP</span>
+          <h1 id="hero-title">Intercambia materiales académicos y conecta con grupos de estudio en el campus</h1>
+          <p class="hero-lead">
+            <strong>CampusSwap</strong> nace para reducir el costo de los recursos universitarios y abrir
+            espacios de colaboración entre estudiantes de todos los semestres mediante trueque, préstamo y monitorías.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn btn-primary">Explorar catálogo</a>
+            <a href="#publicar" class="btn btn-outline">Publicar un recurso</a>
+          </div>
+          <dl class="hero-stats" aria-label="Indicadores de la plataforma">
+            <div>
+              <dt>Recursos disponibles</dt>
+              <dd>+120</dd>
+            </div>
+            <div>
+              <dt>Facultades conectadas</dt>
+              <dd>10</dd>
+            </div>
+            <div>
+              <dt>Costo de uso</dt>
+              <dd>$0</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-visual">
+          <svg viewBox="0 0 420 320" role="img" aria-labelledby="svg-title svg-desc">
+            <title id="svg-title">Ilustración de intercambio académico en CampusSwap</title>
+            <desc id="svg-desc">Tarjetas visuales de libros, apuntes y equipos intercambiándose entre estudiantes universitarios.</desc>
+            <defs>
+              <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1e3a8a"/>
+                <stop offset="100%" stop-color="#0d9488"/>
+              </linearGradient>
+            </defs>
+            <rect x="10" y="10" width="400" height="300" rx="22" fill="url(#bgGrad)"/>
+            <circle cx="355" cy="65" r="45" fill="rgba(255,255,255,0.08)"/>
+            <circle cx="65" cy="265" r="55" fill="rgba(255,255,255,0.07)"/>
+
+            <!-- Tarjeta izquierda -->
+            <rect x="36" y="54" width="152" height="108" rx="14" fill="#ffffff"/>
+            <rect x="52" y="72" width="42" height="10" rx="5" fill="#dbeafe"/>
+            <rect x="52" y="92" width="118" height="10" rx="5" fill="#0f172a"/>
+            <rect x="52" y="110" width="94" height="8" rx="4" fill="#64748b"/>
+            <rect x="52" y="130" width="68" height="18" rx="9" fill="#0d9488"/>
+            <text x="86" y="142" text-anchor="middle" font-size="9" fill="#ffffff" font-family="sans-serif" font-weight="bold">INTERCAMBIO</text>
+
+            <!-- Tarjeta derecha -->
+            <rect x="232" y="154" width="152" height="108" rx="14" fill="#ffffff"/>
+            <rect x="248" y="172" width="52" height="10" rx="5" fill="#ccfbf1"/>
+            <rect x="248" y="192" width="116" height="10" rx="5" fill="#0f172a"/>
+            <rect x="248" y="210" width="88" height="8" rx="4" fill="#64748b"/>
+            <rect x="248" y="230" width="68" height="18" rx="9" fill="#1d4ed8"/>
+            <text x="282" y="242" text-anchor="middle" font-size="9" fill="#ffffff" font-family="sans-serif" font-weight="bold">PRÉSTAMO</text>
+
+            <!-- Flechas centrales -->
+            <circle cx="210" cy="158" r="28" fill="#f59e0b"/>
+            <text x="210" y="167" text-anchor="middle" font-size="28" fill="#ffffff" font-family="sans-serif" font-weight="bold">⇄</text>
+
+            <!-- Etiquetas inferiores -->
+            <text x="210" y="290" text-anchor="middle" font-size="11" fill="#e0f2fe" font-family="sans-serif">Economía circular y estudio colaborativo en la UTP</text>
+          </svg>
+          <figcaption>Intercambio directo y gratuito entre estudiantes dentro del campus.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Sección Propósito: Necesidad y Oportunidad -->
+    <section class="section section-light" id="proposito" aria-labelledby="proposito-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Formulación del proyecto</span>
+          <h2 id="proposito-title">¿Por qué nace CampusSwap?</h2>
+          <p>El proyecto integra tanto una <strong>necesidad real</strong> de la comunidad estudiantil como una <strong>oportunidad</strong> de colaboración académica.</p>
+        </header>
+
+        <div class="dual-grid">
+          <article class="feature-card card-need">
+            <div class="card-icon" aria-hidden="true">!</div>
+            <h3>La Necesidad</h3>
+            <p>
+              Cada semestre los estudiantes deben adquirir libros técnicos, calculadoras científicas, componentes de
+              electrónica o implementos de laboratorio que suelen tener precios elevados y terminan guardados sin uso
+              al finalizar la asignatura.
+            </p>
+            <ul>
+              <li>Alto costo de libros y herramientas especializadas.</li>
+              <li>Apuntes y guías valiosas que se pierden al cambiar de semestre.</li>
+              <li>Dificultad para encontrar compañeros de estudio en materias exigentes.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card card-opportunity">
+            <div class="card-icon" aria-hidden="true">★</div>
+            <h3>La Oportunidad</h3>
+            <p>
+              Centralizar en una plataforma web accesible el intercambio gratuito, el préstamo entre semestres y la
+              organización de grupos de estudio fomenta una cultura de <strong>economía circular</strong> y apoyo mutuo
+              dentro de la universidad.
+            </p>
+            <ul>
+              <li>Reutilización de materiales académicos en excelente estado.</li>
+              <li>Conexión directa entre estudiantes de semestres avanzados y nuevos.</li>
+              <li>Acceso gratuito desde celular o computador sin intermediarios.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Catálogo de Intercambio -->
+    <section class="section" id="catalogo" aria-labelledby="catalogo-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Recursos disponibles</span>
+          <h2 id="catalogo-title">Catálogo de Intercambio Estudiantil</h2>
+          <p>Filtra por categoría para encontrar libros, equipos o apuntes disponibles actualmente en el campus.</p>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar recursos por categoría">
+          <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+          <button type="button" class="filter-btn" data-filter="libros">Libros</button>
+          <button type="button" class="filter-btn" data-filter="electronica">Electrónica</button>
+          <button type="button" class="filter-btn" data-filter="apuntes">Apuntes</button>
+          <button type="button" class="filter-btn" data-filter="accesorios">Accesorios</button>
+        </div>
+
+        <div class="catalog-grid" id="catalog-list">
+          <article class="item-card" data-category="libros">
+            <div class="item-top">
+              <span class="badge badge-swap">Intercambio</span>
+              <span class="item-cat">Libros</span>
+            </div>
+            <h3>Cálculo de una Variable — James Stewart (8ª ed.)</h3>
+            <p>En excelente estado, sin rayones. Ideal para CB115 Matemáticas I y II. Busco libro de Física Mecánica o préstamo por el semestre.</p>
+            <footer class="item-meta">
+              <span>📍 Biblioteca Jorge Roa</span>
+              <span>Semestre III</span>
+            </footer>
+          </article>
+
+          <article class="item-card" data-category="electronica">
+            <div class="item-top">
+              <span class="badge badge-loan">Préstamo</span>
+              <span class="item-cat">Electrónica</span>
+            </div>
+            <h3>Calculadora Científica Casio fx-991LAX</h3>
+            <p>Disponible en préstamo para parciales o durante el semestre. Resuelve matrices, integrales y sistemas de ecuaciones.</p>
+            <footer class="item-meta">
+              <span>📍 Edificio 3 (Sistemas)</span>
+              <span>Semestre V</span>
+            </footer>
+          </article>
+
+          <article class="item-card" data-category="apuntes">
+            <div class="item-top">
+              <span class="badge badge-free">Donación</span>
+              <span class="item-cat">Apuntes</span>
+            </div>
+            <h3>Guía completa de Fundamentos de Redes + Topologías</h3>
+            <p>Compilado con ejercicios resueltos de direccionamiento IPv4, VLANs, STP y configuración de OSPF en Packet Tracer.</p>
+            <footer class="item-meta">
+              <span>📍 Entrega digital / Bloque 3</span>
+              <span>Semestre IV</span>
+            </footer>
+          </article>
+
+          <article class="item-card" data-category="electronica">
+            <div class="item-top">
+              <span class="badge badge-swap">Intercambio</span>
+              <span class="item-cat">Electrónica</span>
+            </div>
+            <h3>Kit Protoboard + Arduino Uno + Jumpers</h3>
+            <p>Incluye resistencias, LEDs y sensor ultrasónico. Lo intercambio por libro de Estructuras de Datos o teclado mecánico básico.</p>
+            <footer class="item-meta">
+              <span>📍 Facultad de Ingenierías</span>
+              <span>Semestre VI</span>
+            </footer>
+          </article>
+
+          <article class="item-card" data-category="apuntes">
+            <div class="item-top">
+              <span class="badge badge-free">Donación</span>
+              <span class="item-cat">Apuntes</span>
+            </div>
+            <h3>Talleres resueltos de Límites, Derivadas y Funciones</h3>
+            <p>Cuaderno ordenado con gráficas de funciones polinómicas, racionales y ejercicios paso a paso para preparar parciales.</p>
+            <footer class="item-meta">
+              <span>📍 Cafetería El Galpón</span>
+              <span>Semestre II</span>
+            </footer>
+          </article>
+
+          <article class="item-card" data-category="accesorios">
+            <div class="item-top">
+              <span class="badge badge-loan">Préstamo</span>
+              <span class="item-cat">Accesorios</span>
+            </div>
+            <h3>Bata de Laboratorio Talla M + Gafas de Seguridad</h3>
+            <p>Limpia y lista para prácticas de Química o Física Experimental. Préstamo gratuito devolviendo al terminar el corte.</p>
+            <footer class="item-meta">
+              <span>📍 Edificio 1A</span>
+              <span>Semestre IV</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Monitorías y Grupos de Estudio -->
+    <section class="section section-light" id="monitorias" aria-labelledby="monitorias-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Aprendizaje colaborativo</span>
+          <h2 id="monitorias-title">Grupos de Estudio y Monitorías Activas</h2>
+          <p>Espacios abiertos organizados por estudiantes para reforzar materias clave antes de parciales.</p>
+        </header>
+
+        <div class="table-wrapper" role="region" aria-label="Tabla de horarios de monitorías" tabindex="0">
+          <table class="study-table">
+            <thead>
+              <tr>
+                <th scope="col">Asignatura</th>
+                <th scope="col">Temas principales</th>
+                <th scope="col">Horario</th>
+                <th scope="col">Lugar en campus</th>
+                <th scope="col">Modalidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CB115 Matemáticas I</strong></td>
+                <td>Funciones, límites y derivadas</td>
+                <td>Martes 4:00 p.m. – 6:00 p.m.</td>
+                <td>Biblioteca — Sala Grupal 2</td>
+                <td><span class="status-pill">Presencial</span></td>
+              </tr>
+              <tr>
+                <td><strong>Fundamentos de Redes</strong></td>
+                <td>Subnetting IPv4, VLANs, STP y OSPF</td>
+                <td>Miércoles 2:00 p.m. – 4:00 p.m.</td>
+                <td>Edificio 3 — Sala de Cómputo 304</td>
+                <td><span class="status-pill">Presencial</span></td>
+              </tr>
+              <tr>
+                <td><strong>Desarrollo Web (HTML/CSS)</strong></td>
+                <td>Maquetación Flexbox, Grid y diseño responsive</td>
+                <td>Jueves 6:00 p.m. – 7:30 p.m.</td>
+                <td>Google Meet (enlace institucional)</td>
+                <td><span class="status-pill status-virtual">Virtual</span></td>
+              </tr>
+              <tr>
+                <td><strong>Programación I</strong></td>
+                <td>Lógica, ciclos, funciones y estructuras</td>
+                <td>Viernes 10:00 a.m. – 12:00 m.</td>
+                <td>Edificio 3 — Mesas primer piso</td>
+                <td><span class="status-pill">Presencial</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Cómo funciona -->
+    <section class="section" id="como-funciona" aria-labelledby="pasos-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Simple y seguro</span>
+          <h2 id="pasos-title">¿Cómo funciona CampusSwap?</h2>
+        </header>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-number">01</span>
+            <h3>Identifícate con tu correo UTP</h3>
+            <p>Usa tu correo institucional (<code>@utp.edu.co</code>) para garantizar que todos los intercambios se realicen entre estudiantes verificados.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number">02</span>
+            <h3>Publica o busca un recurso</h3>
+            <p>Registra el libro, calculadora o apuntes que ya no usas indicando si es intercambio, préstamo o donación.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number">03</span>
+            <h3>Entrega en puntos seguros</h3>
+            <p>Coordina el encuentro en zonas concurridas del campus como la Biblioteca, el Edificio 3 o las cafeterías centrales.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Sección Formulario para publicar recurso + FAQ -->
+    <section class="section section-light" id="publicar" aria-labelledby="publicar-title">
+      <div class="container publish-grid">
+        <div>
+          <header class="section-header align-left">
+            <span class="eyebrow">Participa ahora</span>
+            <h2 id="publicar-title">Publicar un Recurso</h2>
+            <p>Agrega un material al catálogo de demostración y observa cómo aparece al instante en la lista superior.</p>
+          </header>
+
+          <form class="publish-form" id="resource-form">
+            <fieldset>
+              <legend>Datos del recurso y contacto estudiantil</legend>
+
+              <div class="form-group">
+                <label for="titulo">Título del material</label>
+                <input type="text" id="titulo" name="titulo" placeholder="Ej. Libro de Álgebra Lineal — Grossman" required>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="categoria">Categoría</label>
+                  <select id="categoria" name="categoria" required>
+                    <option value="libros">Libros</option>
+                    <option value="electronica">Electrónica</option>
+                    <option value="apuntes">Apuntes</option>
+                    <option value="accesorios">Accesorios</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="modalidad">Modalidad</label>
+                  <select id="modalidad" name="modalidad" required>
+                    <option value="Intercambio">Intercambio</option>
+                    <option value="Préstamo">Préstamo</option>
+                    <option value="Donación">Donación</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="correo">Correo institucional</label>
+                <input type="email" id="correo" name="correo" placeholder="nombre.apellido@utp.edu.co" required>
+              </div>
+
+              <div class="form-group">
+                <label for="descripcion">Descripción y punto de entrega</label>
+                <textarea id="descripcion" name="descripcion" rows="3" placeholder="Indica el estado del material y en qué lugar del campus lo entregas..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Agregar al catálogo</button>
+              <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+            </fieldset>
+          </form>
+        </div>
+
+        <aside class="faq-box" aria-labelledby="faq-title">
+          <h2 id="faq-title">Preguntas Frecuentes</h2>
+
+          <details open>
+            <summary>¿Tiene algún costo usar CampusSwap?</summary>
+            <p>No. La plataforma es 100 % gratuita y está pensada para el trueque, el préstamo temporal o la donación solidaria entre estudiantes.</p>
+          </details>
+
+          <details>
+            <summary>¿Quiénes pueden participar en los intercambios?</summary>
+            <p>Cualquier estudiante activo de pregrado o tecnología de la Universidad Tecnológica de Pereira usando su correo institucional.</p>
+          </details>
+
+          <details>
+            <summary>¿Dónde se recomienda hacer las entregas?</summary>
+            <p>Siempre en espacios públicos y seguros dentro del campus universitario, como la Biblioteca Jorge Roa Martínez o las zonas comunes de cada facultad.</p>
+          </details>
+
+          <details>
+            <summary>¿Puedo proponer un nuevo grupo de estudio?</summary>
+            <p>Sí, puedes escribir al correo de coordinación del proyecto para incluir horarios de nuevas asignaturas en la tabla de monitorías.</p>
+          </details>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">⇄ Campus<strong>Swap</strong></p>
+        <p class="footer-desc">
+          Proyecto final de diseño y maquetación web (HTML5 y CSS3 responsive) enfocado en la economía circular y colaboración universitaria.
+        </p>
+      </div>
+
+      <div>
+        <h3>Datos del autor</h3>
+        <ul class="footer-list">
+          <li><strong>Estudiante:</strong> Dany Agudelo</li>
+          <li><strong>Documento:</strong> 1089745783</li>
+          <li><strong>Programa:</strong> Tecnología en Desarrollo del Software</li>
+          <li><strong>Institución:</strong> Universidad Tecnológica de Pereira (UTP)</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contacto</h3>
+        <ul class="footer-list">
+          <li><a href="mailto:dany.agudelo@utp.edu.co">dany.agudelo@utp.edu.co</a></li>
+          <li>Pereira, Risaralda — Colombia</li>
+          <li>Diciembre de 2026</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 CampusSwap — Desarrollado por Dany Agudelo · UTP</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
